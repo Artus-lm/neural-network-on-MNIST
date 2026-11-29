@@ -2,3 +2,5 @@ weights/*
 __pycache__/*
 mnist_train.csv
 mnist_test.csv
+comp_test.csv
+comp_train.csv
