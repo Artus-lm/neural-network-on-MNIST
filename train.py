@@ -12,14 +12,11 @@ from model import MNIST_Model
 import data as d
 import torch
 from torch.utils.data import DataLoader
-import torch.nn.functional as F
 
 if __name__ == "__main__":
     device = "cuda" if torch.cuda.is_available() else "cpu"
     continue_vs_start_new = input("Do you want to continue from saved weights? (y/n) ")
 
-    
-    
     train_dataset = d.get_ready_data("mnist_train.csv")
     test_dataset = d.get_ready_data("mnist_test.csv")
 
