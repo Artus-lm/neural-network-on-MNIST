@@ -9,11 +9,11 @@ Data manipulation and training are done in other files.
 
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
+
 
 class MNIST_Model(nn.Module):
 
-    def __init__(self, in_features):
+    def __init__(self):
         """
             description TODO
         """
