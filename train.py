@@ -20,7 +20,8 @@ if __name__ == "__main__":
 
     
     
-    train_dataset, test_dataset = d.get_ready_data()
+    train_dataset = d.get_ready_data("mnist_train.csv")
+    test_dataset = d.get_ready_data("mnist_test.csv")
 
     train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
     test_loader  = DataLoader(test_dataset,  batch_size=32, shuffle=False)
