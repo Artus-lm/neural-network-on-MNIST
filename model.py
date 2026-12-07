@@ -32,6 +32,7 @@ class MNIST_Model(nn.Module):
             nn.Flatten(),
             nn.Linear(1600, 128),
             nn.ReLU(),
+            nn.Linear(128, 10)
         )
 
     def forward(self, x):
