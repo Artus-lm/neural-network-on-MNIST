@@ -8,7 +8,7 @@ Goal 2: Achieve an accuracy of at least 97.5% on the test data.
 ### Map of the repo
 
 - data.py holds all data manipulation functions
-- model.py holds the model itself and what it does when
+- model.py holds the model itself
 - train.py holds all the code needed for training a model, the weights of which it then saves in weights/
 - test.py has code to test the model on unlabled test data and save the answers in a csv format as required by the kaggle competition: https://www.kaggle.com/competitions/digit-recognizer
 
