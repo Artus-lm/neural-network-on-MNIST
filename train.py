@@ -26,21 +26,19 @@ if __name__ == "__main__":
         testset_name = "mnist_test.csv"
     
     percentage = 0
-    min_first_epoch = 0
-    test_accuracy = 0
+    min_first_epoch = 0.01
+    test_accuracy = 0.0
     lr = 1e-3
-    start_time = time.asctime().replace(" ", "-").replace(":", "")
-    folder = ""
+    folder_name = time.asctime().replace(" ", "-").replace(":", "")
 
     if continue_vs_start_new == "y":
-        folder = input("In what subfolder are the weights? ")
+        folder_name = input("In what subfolder are the weights? ")
         percentage = input("what percentage acc did the model have? ")
         lr = float(input("what learning rate? "))
     else:
         min_first_epoch = float(input("What is the minimum acc you want to achieve on the first epoch? ")) / 100
-        pth = os.path.dirname
-        if not os.path.exists(f'weigths/{start_time}'):
-            os.mkdir(f'weights/{start_time}')
+        if not os.path.exists(f'weigths/{folder_name}'):
+            os.mkdir(f'weights/{folder_name}')
 
     lowest_test_acc = float(input("From what acc on do you want to save model weights? ")) / 100
     
@@ -55,7 +53,7 @@ if __name__ == "__main__":
         model = MNIST_Model().to(device)
 
         if continue_vs_start_new == "y":
-            model.load_state_dict(torch.load(f"weights/{folder}/acc{percentage}%.pth", weights_only=True))
+            model.load_state_dict(torch.load(f"weights/{folder_name}/acc{percentage}%.pth", weights_only=True))
         
         optimizer = torch.optim.AdamW(model.parameters(), lr=lr)
         criterion = torch.nn.CrossEntropyLoss()
@@ -97,8 +95,8 @@ if __name__ == "__main__":
                     correct += (preds == targets).sum().item()
 
             avg_train_loss = train_loss / len(train_loader)
-            avg_test_loss   = test_loss / len(test_loader)
-            test_accuracy   = correct / len(test_dataset)
+            avg_test_loss = test_loss / len(test_loader)
+            test_accuracy = correct / len(test_dataset)
 
             print(
                 f"Epoch: {epochs} | "
@@ -110,7 +108,7 @@ if __name__ == "__main__":
             if test_accuracy >= lowest_test_acc:
                 lowest_test_acc = test_accuracy
                 epoch_since_best_acc = 0
-                torch.save(model.state_dict(), f"weights/{start_time}/acc{test_accuracy:.2%}.pth")
+                torch.save(model.state_dict(), f"weights/{folder_name}/acc{test_accuracy:.2%}.pth")
                 
 
             if epochs >= 50:
